@@ -1,0 +1,437 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(* Wolfram Notebook File *)
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["HW7: The Electron Meets the Photon", "Title"],
+
+Cell["Worked solution \:00b7 Schwartz, chapters 8 and 10", "Subtitle"],
+
+Cell["The prediction cells are example predictions, not a record of your own pre-computation answers. All numerical examples below use exact rational momenta and exact matrix square roots.", "Text"],
+
+Cell["Conventions", "Section"],
+
+Cell["Natural units: \:210f = c = 1. The metric is diag(1, \:22121, \:22121, \:22121); displayed four-vectors have upper indices unless marked otherwise. Matrices \:03b3 are in the Weyl basis, and the code numbers physical components 0\:20133 as 1\:20134. The example uses m = 1, k = 35/12, \:03b8 = arctan(20/21), and E = 37/12. The two basis spin labels are \:03be\:2081 = (1,0) and \:03be\:2082 = (0,1).", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"ClearAll", "[", "\"Global`*\"", "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"scoreboard", "=", RowBox[{"{", "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"check", "[", RowBox[{"label_", ",", "test_"}], "]"}], ":=", RowBox[{"(", RowBox[{RowBox[{"AppendTo", "[", RowBox[{"scoreboard", ",", RowBox[{"label", "\[Rule]", RowBox[{"TrueQ", "[", "test", "]"}]}]}], "]"}], ";", RowBox[{"Print", "[", RowBox[{"label", ",", "\": \"", ",", RowBox[{"TrueQ", "[", "test", "]"}]}], "]"}]}], ")"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"zeroQ", "[", "expr_", "]"}], ":=", RowBox[{"And", "@@", RowBox[{RowBox[{"(", RowBox[{RowBox[{"TrueQ", "[", RowBox[{RowBox[{"Simplify", "[", "#1", "]"}], "\[Equal]", "0"}], "]"}], "&"}], ")"}], "/@", RowBox[{"Flatten", "[", RowBox[{"{", "expr", "}"}], "]"}]}]}]}],
+  ";"}]], "Input"],
+
+Cell["Code components 1,2,3,4 mean physical indices 0,1,2,3.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"metric", "=", RowBox[{"DiagonalMatrix", "[", RowBox[{"{", RowBox[{"1", ",", RowBox[{"-", "1"}], ",", RowBox[{"-", "1"}], ",", RowBox[{"-", "1"}]}], "}"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"id2", "=", RowBox[{"IdentityMatrix", "[", "2", "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"id4", "=", RowBox[{"IdentityMatrix", "[", "4", "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"zero2", "=", RowBox[{"ConstantArray", "[", RowBox[{"0", ",", RowBox[{"{", RowBox[{"2", ",", "2"}], "}"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"block", "[", RowBox[{"a_", ",", "b_", ",", "c_", ",", "d_"}], "]"}], ":=", RowBox[{"Join", "[", RowBox[{RowBox[{"MapThread", "[", RowBox[{"Join", ",", RowBox[{"{", RowBox[{"a", ",", "b"}], "}"}]}], "]"}], ",", RowBox[{"MapThread", "[", RowBox[{"Join", ",", RowBox[{"{", RowBox[{"c", ",", "d"}], "}"}]}], "]"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pauli", "=", RowBox[{"Table", "[", RowBox[{RowBox[{"PauliMatrix", "[", "i", "]"}], ",", RowBox[{"{", RowBox[{"i", ",", "1", ",", "3"}], "}"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"sigma", "=", RowBox[{"Join", "[", RowBox[{RowBox[{"{", "id2", "}"}], ",", "pauli"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"sigmaBar", "=", RowBox[{"Join", "[", RowBox[{RowBox[{"{", "id2", "}"}], ",", RowBox[{"-", "pauli"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"gamma", "=", RowBox[{"Table", "[", RowBox[{RowBox[{"block", "[", RowBox[{"zero2", ",", RowBox[{"sigma", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}], ",", RowBox[{"sigmaBar", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}], ",", "zero2"}], "]"}], ",", RowBox[{"{", RowBox[{"mu", ",", "4"}], "}"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"lower", "[", "v_", "]"}], ":=", RowBox[{"metric", ".", "v"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"mdot", "[", RowBox[{"v_", ",", "w_"}], "]"}], ":=", RowBox[{"v", ".", "metric", ".", "w"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"contract", "[", RowBox[{"v_", ",", "matrices_"}], "]"}], ":=", RowBox[{"Total", "[", RowBox[{"MapThread", "[", RowBox[{"Times", ",", RowBox[{"{", RowBox[{RowBox[{"lower", "[", "v", "]"}], ",", "matrices"}], "}"}]}], "]"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"slash", "[", "v_", "]"}], ":=", RowBox[{"contract", "[", RowBox[{"v", ",", "gamma"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"ubar", "[", "u_", "]"}], ":=", RowBox[{RowBox[{"Conjugate", "[", "u", "]"}], ".", RowBox[{"gamma", "\[LeftDoubleBracket]", "1", "\[RightDoubleBracket]"}]}]}],
+  ";"}]], "Input"],
+
+Cell[BoxData[RowBox[{RowBox[{"check", "[", RowBox[{"\"0 Clifford algebra\"", ",", RowBox[{"zeroQ", "[", RowBox[{"Table", "[", RowBox[{RowBox[{RowBox[{RowBox[{"gamma", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}], ".", RowBox[{"gamma", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}]}], "+", RowBox[{RowBox[{"gamma", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}], ".", RowBox[{"gamma", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}]}], "-", RowBox[{"2", " ", RowBox[{"metric", "\[LeftDoubleBracket]", RowBox[{"mu", ",", "nu"}], "\[RightDoubleBracket]"}], " ", "id4"}]}], ",", RowBox[{"{", RowBox[{"mu", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[{"nu", ",", "4"}], "}"}]}], "]"}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Exact numerical example for Missions 2 and 3.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"m0", "=", "1"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"k0", "=", FractionBox["35", "12"]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"theta0", "=", RowBox[{"ArcTan", "[", FractionBox["20", "21"], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"En0", "=", SqrtBox[RowBox[{SuperscriptBox["m0", "2"], "+", SuperscriptBox["k0", "2"]}]]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"nOut", "=", RowBox[{"Simplify", "[", RowBox[{"{", RowBox[{RowBox[{"Sin", "[", "theta0", "]"}], ",", "0", ",", RowBox[{"Cos", "[", "theta0", "]"}]}], "}"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pIn", "=", RowBox[{"{", RowBox[{"En0", ",", "0", ",", "0", ",", "k0"}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pOut", "=", RowBox[{"Join", "[", RowBox[{RowBox[{"{", "En0", "}"}], ",", RowBox[{"k0", " ", "nOut"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"spinBasis", "=", "id2"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"Example {m, k, theta, energy} = \"", ",", RowBox[{"{", RowBox[{"m0", ",", "k0", ",", "theta0", ",", "En0"}], "}"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Mission 1 \:00b7 The photon\:2019s missing polarization", "Section"],
+
+Cell["Prediction", "Subsection"],
+
+Cell["At fixed k > 0, the x and y polarizations stay unchanged. I expect the time and z components of the longitudinal polarization to grow like k/m and its leading part to point along p, even though its Minkowski norm stays \:22121 for every positive m.", "Text"],
+
+Cell["Computation and checks", "Subsection"],
+
+Cell["For p = (E, 0, 0, k) and E\:00b2 \:2212 k\:00b2 = m\:00b2, \:03b5\:2081 and \:03b5\:2082 are unit spacelike vectors orthogonal to p. The longitudinal vector \:03b5L = (k, 0, 0, E)/m gives \:03b5L\:00b7p = (kE \:2212 Ek)/m = 0 and \:03b5L\:00b2 = (k\:00b2 \:2212 E\:00b2)/m\:00b2 = \:22121. The three vectors are mutually orthogonal.", "Text"],
+
+Cell["Summing their outer products gives the symmetric matrix with diagonal (k\:00b2/m\:00b2, 1, 1, E\:00b2/m\:00b2) and only the (0,3) and (3,0) off-diagonal entries equal to Ek/m\:00b2. This is \:2212g^{\:03bc\:03bd} + p^\:03bc p^\:03bd/m\:00b2 because E\:00b2 \:2212 k\:00b2 = m\:00b2.", "Text"],
+
+Cell["Exactly, \:03b5L \:2212 p/m = [m/(E+k)](\:22121, 0, 0, 1). Through first order at fixed positive k this is [m/(2k)](\:22121, 0, 0, 1) + O(m\:00b3). The code rationalizes before expanding.", "Text"],
+
+Cell["Use formal positive mass and momentum. Keep exact expressions.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"assum1", "=", RowBox[{RowBox[{"mv", ">", "0"}], "\[And]", RowBox[{"kv", ">", "0"}]}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"energyV", "=", SqrtBox[RowBox[{SuperscriptBox["kv", "2"], "+", SuperscriptBox["mv", "2"]}]]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pV", "=", RowBox[{"{", RowBox[{"energyV", ",", "0", ",", "0", ",", "kv"}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pols", "=", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", "1", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", "1", ",", "0"}], "}"}], ",", FractionBox[RowBox[{"{", RowBox[{"kv", ",", "0", ",", "0", ",", "energyV"}], "}"}], "mv"]}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"polSum", "=", RowBox[{"Total", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{"Outer", "[", RowBox[{"Times", ",", "#1", ",", "#1"}], "]"}], "&"}], ")"}], "/@", "pols"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"1a All polarizations transverse\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{"mdot", "[", RowBox[{"#1", ",", "pV"}], "]"}], "&"}], ")"}], "/@", "pols"}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"1b All polarizations have norm -1\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{RowBox[{"mdot", "[", RowBox[{"#1", ",", "#1"}], "]"}], "+", "1"}], "&"}], ")"}], "/@", "pols"}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"1c Massive completeness\"", ",", RowBox[{"zeroQ", "[", RowBox[{"polSum", "+", "metric", "-", FractionBox[RowBox[{"Outer", "[", RowBox[{"Times", ",", "pV", ",", "pV"}], "]"}], SuperscriptBox["mv", "2"]]}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Rationalizing eliminates the apparent 0/0 before taking the series.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"deltaDir", "=", RowBox[{"{", RowBox[{RowBox[{"-", "1"}], ",", "0", ",", "0", ",", "1"}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"deltaRational", "=", FractionBox[RowBox[{"mv", " ", "deltaDir"}], RowBox[{"energyV", "+", "kv"}]]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"1d Exact rationalized difference\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"pols", "\[LeftDoubleBracket]", "3", "\[RightDoubleBracket]"}], "-", FractionBox["pV", "mv"], "-", "deltaRational"}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["For kv > 0 one may write Sqrt[kv^2 + mv^2] = kv Sqrt[1 + (mv/kv)^2].", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"seriesScalar", "=", RowBox[{"Simplify", "[", RowBox[{RowBox[{"Normal", "[", RowBox[{"Series", "[", RowBox[{FractionBox["mv", RowBox[{"kv", " ", RowBox[{"(", RowBox[{"1", "+", SqrtBox[RowBox[{"1", "+", SuperscriptBox[FractionBox["mv", "kv"], "2"]}]]}], ")"}]}]], ",", RowBox[{"{", RowBox[{"mv", ",", "0", ",", "1"}], "}"}]}], "]"}], "]"}], ",", RowBox[{"Assumptions", "\[Rule]", RowBox[{"kv", ">", "0"}]}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"deltaLinear", "=", RowBox[{"seriesScalar", " ", "deltaDir"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M1: epsilonL - p/m through first order = \"", ",", "deltaLinear"}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"1e Linear coefficient\"", ",", RowBox[{"zeroQ", "[", RowBox[{"deltaLinear", "-", FractionBox[RowBox[{"mv", " ", "deltaDir"}], RowBox[{"2", " ", "kv"}]]}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Meaning", "Subsection"],
+
+Cell["The Ward identity is p^\:03bc M_\:03bc = 0 for the photon amplitude. If the current is conserved along the massive family, the dangerous term p\:00b7M/m vanishes and the remainder is O(m) for bounded M; more generally decoupling requires p\:00b7M = o(m). A massless photon has only two physical transverse states: \:03b5 and \:03b5 + \:03bbp describe the same state, so the amplitude cannot depend on which representative is chosen.", "Text"],
+
+Cell["Mission 2 \:00b7 An electron in motion", "Section"],
+
+Cell["Prediction", "Subsection"],
+
+Cell["With unit basis spinors I expect u\:0304u = 2m. Whereas u\:2020u = 2E depends on the frame, u\:0304u = u\:2020\:03b3\:2070u is a Lorentz scalar.", "Text"],
+
+Cell["Computation and checks", "Subsection"],
+
+Cell["Write P = p\:00b7\:03c3 = E I\:2082 \:2212 p\:20d7\:00b7\:03c3\:20d7 and P\:0304 = p\:00b7\:03c3\:0304 = E I\:2082 + p\:20d7\:00b7\:03c3\:20d7. Both are positive Hermitian on the positive-energy massive shell, commute, and obey P P\:0304 = m\:00b2 I\:2082. Set A = \:221aP and C = \:221aP\:0304, so AC = CA = m I\:2082. The four-component column u is (A \:03be, C \:03be) stacked, and u\:0304 is the block row (\:03be\:2020 C, \:03be\:2020 A).", "Text"],
+
+Cell["The slashed momentum has upper-right block P and lower-left block P\:0304, so its action on u is (P C \:03be, P\:0304 A \:03be) = (m A \:03be, m C \:03be) = mu. The scalar spin inner product is \:03be\:1d63\:2020(CA+AC)\:03be\:209b = 2m \:03b4\:1d63\:209b, while the ordinary norm is \:03be\:2020(P+P\:0304)\:03be = 2E.", "Text"],
+
+Cell["Using \:2211 \:03be \:03be\:2020 = I\:2082, the spin sum has block form {{AC, A\:00b2}, {C\:00b2, CA}}, which is p\:0338 + m I\:2084. The code checks both incoming and outgoing spinors and prints the outgoing ones, one per row.", "Text"],
+
+Cell["The two positive Hermitian square roots act on a two-component spin label.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{RowBox[{"spinor", "[", RowBox[{"v_", ",", "xi_"}], "]"}], ":=", RowBox[{"Join", "[", RowBox[{RowBox[{RowBox[{"MatrixPower", "[", RowBox[{RowBox[{"contract", "[", RowBox[{"v", ",", "sigma"}], "]"}], ",", FractionBox["1", "2"]}], "]"}], ".", "xi"}], ",", RowBox[{RowBox[{"MatrixPower", "[", RowBox[{RowBox[{"contract", "[", RowBox[{"v", ",", "sigmaBar"}], "]"}], ",", FractionBox["1", "2"]}], "]"}], ".", "xi"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"uIn", "=", RowBox[{"Simplify", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{"spinor", "[", RowBox[{"pIn", ",", "#1"}], "]"}], "&"}], ")"}], "/@", "spinBasis"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"uOut", "=", RowBox[{"Simplify", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{"spinor", "[", RowBox[{"pOut", ",", "#1"}], "]"}], "&"}], ")"}], "/@", "spinBasis"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"spinSum", "[", "states_", "]"}], ":=", RowBox[{"Total", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{"Outer", "[", RowBox[{"Times", ",", "#1", ",", RowBox[{"ubar", "[", "#1", "]"}]}], "]"}], "&"}], ")"}], "/@", "states"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"spinGram", "[", "states_", "]"}], ":=", RowBox[{"Table", "[", RowBox[{RowBox[{RowBox[{"ubar", "[", RowBox[{"states", "\[LeftDoubleBracket]", "r", "\[RightDoubleBracket]"}], "]"}], ".", RowBox[{"states", "\[LeftDoubleBracket]", "s", "\[RightDoubleBracket]"}]}], ",", RowBox[{"{", RowBox[{"r", ",", "2"}], "}"}], ",", RowBox[{"{", RowBox[{"s", ",", "2"}], "}"}]}], "]"}]}],
+  ";"}]], "Input"],
+
+Cell[BoxData[RowBox[{RowBox[{"check", "[", RowBox[{"\"2a Both momenta on shell\"", ",", RowBox[{"zeroQ", "[", RowBox[{"{", RowBox[{RowBox[{RowBox[{"mdot", "[", RowBox[{"pIn", ",", "pIn"}], "]"}], "-", SuperscriptBox["m0", "2"]}], ",", RowBox[{RowBox[{"mdot", "[", RowBox[{"pOut", ",", "pOut"}], "]"}], "-", SuperscriptBox["m0", "2"]}]}], "}"}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2b Dirac equation at incoming momentum, both spins\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{RowBox[{"(", RowBox[{RowBox[{"slash", "[", "pIn", "]"}], "-", RowBox[{"m0", " ", "id4"}]}], ")"}], ".", "#1"}], "&"}], ")"}], "/@", "uIn"}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2c Dirac equation at outgoing momentum, both spins\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"(", RowBox[{RowBox[{RowBox[{"(", RowBox[{RowBox[{"slash", "[", "pOut", "]"}], "-", RowBox[{"m0", " ", "id4"}]}], ")"}], ".", "#1"}], "&"}], ")"}], "/@", "uOut"}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2d Outgoing normalization and spin orthogonality\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"spinGram", "[", "uOut", "]"}], "-", RowBox[{"2", " ", "m0", " ", "id2"}]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2e Incoming normalization and spin orthogonality\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"spinGram", "[", "uIn", "]"}], "-", RowBox[{"2", " ", "m0", " ", "id2"}]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2f Outgoing spin sum\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"spinSum", "[", "uOut", "]"}], "-", RowBox[{"slash", "[", "pOut", "]"}], "-", RowBox[{"m0", " ", "id4"}]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2g Incoming spin sum\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"spinSum", "[", "uIn", "]"}], "-", RowBox[{"slash", "[", "pIn", "]"}], "-", RowBox[{"m0", " ", "id4"}]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"2h Positive-energy spin projector has rank two\"", ",", RowBox[{RowBox[{"MatrixRank", "[", FractionBox[RowBox[{"spinSum", "[", "uOut", "]"}], RowBox[{"2", " ", "m0"}]], "]"}], "\[Equal]", "2"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M2: outgoing spinors, one per row = \"", ",", RowBox[{"MatrixForm", "[", "uOut", "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Meaning", "Subsection"],
+
+Cell["The spin sum p\:0338 + m I\:2084 plays the role of the massive-vector polarization sum: it is a completeness relation on the physical states. Dividing by 2m gives a rank-two projector onto the two positive-energy spin states at fixed p; the massive-vector sum has rank three (lower one index and change its sign to get a projector). The massless photon, by contrast, has two physical helicities.", "Text"],
+
+Cell["Mission 3 \:00b7 The current test", "Section"],
+
+Cell["Prediction", "Subsection"],
+
+Cell["I expect the vector current (a) to pass for every spin pair because the two external electrons obey the same-mass Dirac equation. The derivative vertex (b) has no corresponding cancellation, so it should fail for this elastic nonforward example.", "Text"],
+
+Cell["Computation and checks", "Subsection"],
+
+Cell["Let q = p\:2032 \:2212 p, with p along z and p\:2032 at \:03b8 in the xz plane. Both electrons have energy E, so q\:2070 = 0. For (a), the one-line proof is q_\:03bc J_a^\:03bc = u\:0304(p\:2032)(p\:0338\:2032 \:2212 p\:0338)u(p) = (m \:2212 m)u\:0304(p\:2032)u(p) = 0, using the adjoint Dirac equation on the left and the ordinary one on the right.", "Text"],
+
+Cell["For (b), q\:00b7J_b = (q\:00b7p) u\:0304(p\:2032)u(p), with q\:00b7p = \:2212q\:00b2/2 = k\:00b2(1\:2212cos\:03b8). In this example q\:00b7p = 1225/522 and the scalar-overlap matrix is {{224, 125}, {\:2212125, 224}}/87 (row = outgoing spin; column = incoming spin). The resulting four values are printed exactly below.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"q", "=", RowBox[{"pOut", "-", "pIn"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"currentA", "[", RowBox[{"vOut_", ",", "vIn_"}], "]"}], ":=", RowBox[{RowBox[{"(", RowBox[{RowBox[{RowBox[{"ubar", "[", "vOut", "]"}], ".", "#1", ".", "vIn"}], "&"}], ")"}], "/@", "gamma"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{RowBox[{"currentB", "[", RowBox[{"vOut_", ",", "vIn_"}], "]"}], ":=", RowBox[{RowBox[{RowBox[{"ubar", "[", "vOut", "]"}], ".", "vIn"}], " ", "pIn"}]}],
+  ";"}]], "Input"],
+
+Cell["Rows label outgoing spin; columns label incoming spin.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"wardA", "=", RowBox[{"Simplify", "[", RowBox[{"Table", "[", RowBox[{RowBox[{"mdot", "[", RowBox[{"q", ",", RowBox[{"currentA", "[", RowBox[{RowBox[{"uOut", "\[LeftDoubleBracket]", "r", "\[RightDoubleBracket]"}], ",", RowBox[{"uIn", "\[LeftDoubleBracket]", "s", "\[RightDoubleBracket]"}]}], "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"r", ",", "2"}], "}"}], ",", RowBox[{"{", RowBox[{"s", ",", "2"}], "}"}]}], "]"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"wardB", "=", RowBox[{"Simplify", "[", RowBox[{"Table", "[", RowBox[{RowBox[{"mdot", "[", RowBox[{"q", ",", RowBox[{"currentB", "[", RowBox[{RowBox[{"uOut", "\[LeftDoubleBracket]", "r", "\[RightDoubleBracket]"}], ",", RowBox[{"uIn", "\[LeftDoubleBracket]", "s", "\[RightDoubleBracket]"}]}], "]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"r", ",", "2"}], "}"}], ",", RowBox[{"{", RowBox[{"s", ",", "2"}], "}"}]}], "]"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"scalarOverlap", "=", RowBox[{"Simplify", "[", RowBox[{"Table", "[", RowBox[{RowBox[{RowBox[{"ubar", "[", RowBox[{"uOut", "\[LeftDoubleBracket]", "r", "\[RightDoubleBracket]"}], "]"}], ".", RowBox[{"uIn", "\[LeftDoubleBracket]", "s", "\[RightDoubleBracket]"}]}], ",", RowBox[{"{", RowBox[{"r", ",", "2"}], "}"}], ",", RowBox[{"{", RowBox[{"s", ",", "2"}], "}"}]}], "]"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"wardBExpected", "=", RowBox[{FractionBox["1225", "522"], " ", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{FractionBox["224", "87"], ",", FractionBox["125", "87"]}], "}"}], ",", RowBox[{"{", RowBox[{FractionBox[RowBox[{"-", "125"}], "87"], ",", FractionBox["224", "87"]}], "}"}]}], "}"}]}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M3: q.J(a) = \"", ",", RowBox[{"MatrixForm", "[", "wardA", "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M3: q.J(b) = \"", ",", RowBox[{"MatrixForm", "[", "wardB", "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"3a Vector current conserved for every spin pair\"", ",", RowBox[{"zeroQ", "[", "wardA", "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Do", "[", RowBox[{RowBox[{"check", "[", RowBox[{RowBox[{"\"3b Derivative current nonzero, {out,in}=\"", "<>", RowBox[{"ToString", "[", RowBox[{"{", RowBox[{"r", ",", "s"}], "}"}], "]"}]}], ",", RowBox[{RowBox[{"wardB", "\[LeftDoubleBracket]", RowBox[{"r", ",", "s"}], "\[RightDoubleBracket]"}], "\[NotEqual]", "0"}]}], "]"}], ",", RowBox[{"{", RowBox[{"r", ",", "2"}], "}"}], ",", RowBox[{"{", RowBox[{"s", ",", "2"}], "}"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"3c Derivative-current matrix agrees with exact prediction\"", ",", RowBox[{"zeroQ", "[", RowBox[{"wardB", "-", "wardBExpected"}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"3d Invariant momentum-transfer identity\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"mdot", "[", RowBox[{"q", ",", "pIn"}], "]"}], "+", FractionBox[RowBox[{"mdot", "[", RowBox[{"q", ",", "q"}], "]"}], "2"]}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Meaning", "Subsection"],
+
+Cell["Under \:03c8\:2032 = exp(i\:03b1)\:03c8 and A\:2032_\:03bc = A_\:03bc + (\:2202_\:03bc\:03b1)/e_HW, the derivative D_\:03bc = \:2202_\:03bc \:2212 i e_HW A_\:03bc transforms covariantly: D\:2032_\:03bc \:03c8\:2032 = exp(i\:03b1) D_\:03bc \:03c8. The phases cancel against \:03c8\:0304\:2032, so the full kinetic-plus-interaction term in (a) is invariant; in (b), i\:2202_\:03bc\:03c8 transforms with an extra \:2212(\:2202_\:03bc\:03b1)\:03c8 and there is nothing to cancel the extra terms.", "Text"],
+
+Cell["A generic nonconserved current would make a photon amplitude change by \:03bb q\:00b7J under \:03b5 \:2192 \:03b5 + \:03bbq, so it would depend on an unphysical polarization representative. Here the exchanged photon is virtual: q\:00b2 < 0. The isolated equal-mass on-shell bilinear in (b) has an accidental q\:00b7p = 0 if q\:00b2 is set to zero; that special identity does not make the interaction gauge invariant or guarantee the Ward identity for general processes with real photons.", "Text"],
+
+Cell["Mission 4 \:00b7 Why g = 2", "Section"],
+
+Cell["Prediction", "Subsection"],
+
+Cell["A classical model with the same charge and mass distributions suggests g = 1. I expect a minimally coupled Dirac electron to differ because its intrinsic spin is carried by matrices, not by orbital motion of the charge.", "Text"],
+
+Cell["Computation and checks", "Subsection"],
+
+Cell["Define F_\:03bc\:03bd = \:2202_\:03bc A_\:03bd \:2212 \:2202_\:03bd A_\:03bc and \:03c3^{\:03bc\:03bd} = (i/2)[\:03b3^\:03bc, \:03b3^\:03bd]. Write Q for the signed physical charge: D = \:2202 + iQ A, so Q = \:2212e_HW for the coefficient e_HW in the worksheet\:2019s D = \:2202 \:2212 i e_HW A. The worksheet\:2019s slow-limit formula uses its e as the signed physical charge Q. Keeping these meanings separate removes the sign mismatch.", "Text"],
+
+Cell["By the product rule, [D_\:03bc,D_\:03bd]\:03c8 = iQ F_\:03bc\:03bd\:03c8: second derivatives commute, terms proportional to A\:2202\:03c8 cancel, and the Abelian potentials commute. The Clifford algebra gives \:03b3^\:03bc\:03b3^\:03bd = g^{\:03bc\:03bd}I\:2084 \:2212 i\:03c3^{\:03bc\:03bd}. Thus (i\:03b3\:00b7D)\:00b2 = \:2212D\:00b2 + (i/2)\:03c3^{\:03bc\:03bd}[D_\:03bc,D_\:03bd] = \:2212D\:00b2 \:2212 (Q/2)\:03c3^{\:03bc\:03bd}F_\:03bc\:03bd.", "Text"],
+
+Cell["Multiply (i\:03b3\:00b7D \:2212 m)\:03c8 = 0 on the left by (i\:03b3\:00b7D + m). After multiplying the result by \:22121, the equation is [D\:00b2 + m\:00b2 + (Q/2)\:03c3^{\:03bc\:03bd}F_\:03bc\:03bd]\:03c8 = 0, or [D\:00b2 + m\:00b2 \:2212 (e_HW/2)\:03c3^{\:03bc\:03bd}F_\:03bc\:03bd]\:03c8 = 0 with the worksheet\:2019s derivative sign.", "Text"],
+
+Cell["Choose the spatial potential A\:20d7 = (\:2212By/2, Bx/2, 0), with curl A\:20d7 = B\:1e91 and A\:2070 = 0. Lowering its index gives A\:2081 = By/2 and A\:2082 = \:2212Bx/2, hence F\:2081\:2082 = \:2212B and F\:2082\:2081 = B. Since \:03c3^{12} = \:03a3\:00b3 = diag(\:03c3\:00b3,\:03c3\:00b3), the two antisymmetric entries combine to give (1/2)\:03c3^{\:03bc\:03bd}F_\:03bc\:03bd = \:2212B\:03a3\:00b3 = \:2212\:03a3\:20d7\:00b7B\:20d7.", "Text"],
+
+Cell["For a stationary state, i\:2202\:209c = E and p\:20d7 = \:2212i\:2207. With A\:2070 = 0, D\:00b2 becomes \:2212E\:00b2 + (p\:20d7 \:2212 Q A\:20d7)\:00b2, so E\:00b2 \:2212 m\:00b2 = (p\:20d7 \:2212 Q A\:20d7)\:00b2 \:2212 Q \:03a3\:20d7\:00b7B\:20d7. At E = m + \:03b5 with |\:03b5| \:226a m, keep E\:00b2 \:2212 m\:00b2 \:2248 2m\:03b5. Because the spin generator is S\:20d7 = \:03a3\:20d7/2, the energy is \:03b5 \:2248 (p\:20d7 \:2212 Q A\:20d7)\:00b2/(2m) \:2212 2[Q/(2m)] S\:20d7\:00b7B\:20d7. Comparison with \:2212g[Q/(2m)] S\:20d7\:00b7B\:20d7 gives g = 2.", "Text"],
+
+Cell["For orbital motion expand the kinetic square as p\:20d7\:00b2 \:2212 Q(p\:20d7\:00b7A\:20d7 + A\:20d7\:00b7p\:20d7) + Q\:00b2A\:20d7\:00b2. In symmetric gauge A\:20d7 = (B\:20d7 \:00d7 r\:20d7)/2 the divergence is zero, so the cross term reduces to \:2212Q B\:20d7\:00b7L\:20d7, where L\:20d7 = r\:20d7 \:00d7 p\:20d7. Dividing by 2m yields the linear orbital energy \:2212[Q/(2m)] B\:20d7\:00b7L\:20d7, or g_L = 1. The quadratic term Q\:00b2B\:00b2(x\:00b2+y\:00b2)/(8m) for B along z is still present.", "Text"],
+
+Cell["In four dimensions the Lagrangian density has mass dimension 4. The kinetic terms give [\:03c8] = [\:03c8\:0304] = 3/2, [A] = 1, [F] = 2, and \:03c3^{\:03bc\:03bd} is dimensionless. The gauge-invariant Pauli operator \:03c8\:0304\:03c3^{\:03bc\:03bd}\:03c8 F_\:03bc\:03bd therefore has dimension 5 and would need an independent coefficient of dimension \:22121. It is absent from the minimal dimension-four QED Lagrangian; the g = 2 result is its tree-level prediction, not a condition imposed by gauge invariance alone. Quantum loops shift the result slightly.", "Text"],
+
+Cell["Antisymmetric spin matrices with both indices up.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"sigmaDirac", "=", RowBox[{"Table", "[", RowBox[{RowBox[{FractionBox["I", "2"], " ", RowBox[{"(", RowBox[{RowBox[{RowBox[{"gamma", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}], ".", RowBox[{"gamma", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}]}], "-", RowBox[{RowBox[{"gamma", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}], ".", RowBox[{"gamma", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}]}]}], ")"}]}], ",", RowBox[{"{", RowBox[{"mu", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[{"nu", ",", "4"}], "}"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4a Gamma product decomposition\"", ",", RowBox[{"zeroQ", "[", RowBox[{"Table", "[", RowBox[{RowBox[{RowBox[{RowBox[{"gamma", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}], ".", RowBox[{"gamma", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}]}], "-", RowBox[{RowBox[{"metric", "\[LeftDoubleBracket]", RowBox[{"mu", ",", "nu"}], "\[RightDoubleBracket]"}], " ", "id4"}], "+", RowBox[{"I", " ", RowBox[{"sigmaDirac", "\[LeftDoubleBracket]", RowBox[{"mu", ",", "nu"}], "\[RightDoubleBracket]"}]}]}], ",", RowBox[{"{", RowBox[{"mu", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[{"nu", ",", "4"}], "}"}]}], "]"}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["A^mu = (0, -B y/2, B x/2, 0), symmetric gauge. Lower before differentiating.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"coords", "=", RowBox[{"{", RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"aUp", "=", RowBox[{"{", RowBox[{"0", ",", RowBox[{"-", FractionBox[RowBox[{"bz", " ", "y"}], "2"]}], ",", FractionBox[RowBox[{"bz", " ", "x"}], "2"], ",", "0"}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"aDown", "=", RowBox[{"lower", "[", "aUp", "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"fDown", "=", RowBox[{"Table", "[", RowBox[{RowBox[{RowBox[{"D", "[", RowBox[{RowBox[{"aDown", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}], ",", RowBox[{"coords", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}]}], "]"}], "-", RowBox[{"D", "[", RowBox[{RowBox[{"aDown", "\[LeftDoubleBracket]", "mu", "\[RightDoubleBracket]"}], ",", RowBox[{"coords", "\[LeftDoubleBracket]", "nu", "\[RightDoubleBracket]"}]}], "]"}]}], ",", RowBox[{"{", RowBox[{"mu", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[{"nu", ",", "4"}], "}"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"sigmaZ", "=", RowBox[{"block", "[", RowBox[{RowBox[{"pauli", "\[LeftDoubleBracket]", "3", "\[RightDoubleBracket]"}], ",", "zero2", ",", "zero2", ",", RowBox[{"pauli", "\[LeftDoubleBracket]", "3", "\[RightDoubleBracket]"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"spinField", "=", FractionBox[RowBox[{"Sum", "[", RowBox[{RowBox[{RowBox[{"sigmaDirac", "\[LeftDoubleBracket]", RowBox[{"mu", ",", "nu"}], "\[RightDoubleBracket]"}], " ", RowBox[{"fDown", "\[LeftDoubleBracket]", RowBox[{"mu", ",", "nu"}], "\[RightDoubleBracket]"}]}], ",", RowBox[{"{", RowBox[{"mu", ",", "4"}], "}"}], ",", RowBox[{"{", RowBox[{"nu", ",", "4"}], "}"}]}], "]"}], "2"]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M4: F with both indices down = \"", ",", RowBox[{"MatrixForm", "[", "fDown", "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M4: (sigma.F)/2 = \"", ",", RowBox[{"MatrixForm", "[", "spinField", "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4b Lowered field tensor, F12 = -B\"", ",", RowBox[{"zeroQ", "[", RowBox[{"fDown", "-", RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", RowBox[{"-", "bz"}], ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "bz", ",", "0", ",", "0"}], "}"}], ",", RowBox[{"{", RowBox[{"0", ",", "0", ",", "0", ",", "0"}], "}"}]}], "}"}]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4c Spin-field term is -B Sigma3\"", ",", RowBox[{"zeroQ", "[", RowBox[{"spinField", "+", RowBox[{"bz", " ", "sigmaZ"}]}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Let charge denote the signed physical charge, so D = partial + I charge A.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{RowBox[{"cov", "[", RowBox[{"expr_", ",", "j_"}], "]"}], ":=", RowBox[{RowBox[{"D", "[", RowBox[{"expr", ",", RowBox[{"coords", "\[LeftDoubleBracket]", "j", "\[RightDoubleBracket]"}]}], "]"}], "+", RowBox[{"I", " ", "charge", " ", RowBox[{"aDown", "\[LeftDoubleBracket]", "j", "\[RightDoubleBracket]"}], " ", "expr"}]}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"probe", "=", RowBox[{"testField", "[", RowBox[{"t", ",", "x", ",", "y", ",", "z"}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4d Covariant derivative commutator in the constant field\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{"cov", "[", RowBox[{RowBox[{"cov", "[", RowBox[{"probe", ",", "3"}], "]"}], ",", "2"}], "]"}], "-", RowBox[{"cov", "[", RowBox[{RowBox[{"cov", "[", RowBox[{"probe", ",", "2"}], "]"}], ",", "3"}], "]"}], "-", RowBox[{"I", " ", "charge", " ", RowBox[{"fDown", "\[LeftDoubleBracket]", RowBox[{"2", ",", "3"}], "\[RightDoubleBracket]"}], " ", "probe"}]}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["E^2 = m^2 + kinetic terms + charge spinField; (E^2-m^2) is 2 m epsilon at leading order.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"spinEnergy", "=", FractionBox[RowBox[{"charge", " ", "spinField"}], RowBox[{"2", " ", "mass"}]]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"spinZ", "=", FractionBox["sigmaZ", "2"]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"gyro", "=", RowBox[{"Simplify", "[", FractionBox[RowBox[{"spinEnergy", "\[LeftDoubleBracket]", RowBox[{"1", ",", "1"}], "\[RightDoubleBracket]"}], RowBox[{"-", FractionBox[RowBox[{"charge", " ", "bz", " ", RowBox[{"spinZ", "\[LeftDoubleBracket]", RowBox[{"1", ",", "1"}], "\[RightDoubleBracket]"}]}], RowBox[{"2", " ", "mass"}]]}]], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"Print", "[", RowBox[{"\"M4: spin g = \"", ",", "gyro"}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4e Spin gyromagnetic factor is 2\"", ",", RowBox[{"gyro", "\[Equal]", "2"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"aSpatial", "=", RowBox[{"Rest", "[", "aUp", "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"rvec", "=", RowBox[{"{", RowBox[{"x", ",", "y", ",", "z"}], "}"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pvec", "=", RowBox[{"{", RowBox[{"px", ",", "py", ",", "pz"}], "}"}]}],
+  ";"}]], "Input"],
+
+Cell["Table substitutes each coordinate before D evaluates; a symbolic Sum may not.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"check", "[", RowBox[{"\"4f Symmetric-gauge divergence vanishes\"", ",", RowBox[{"zeroQ", "[", RowBox[{"Total", "[", RowBox[{"Table", "[", RowBox[{RowBox[{"D", "[", RowBox[{RowBox[{"aSpatial", "\[LeftDoubleBracket]", "j", "\[RightDoubleBracket]"}], ",", RowBox[{"rvec", "\[LeftDoubleBracket]", "j", "\[RightDoubleBracket]"}]}], "]"}], ",", RowBox[{"{", RowBox[{"j", ",", "3"}], "}"}]}], "]"}], "]"}], "]"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["With zero divergence, A.p can be checked as a polynomial in momentum symbols.", "Text"],
+
+Cell[BoxData[RowBox[{RowBox[{"orbitalCross", "=", RowBox[{"Expand", "[", RowBox[{RowBox[{"-", "2"}], " ", "charge", " ", RowBox[{"aSpatial", ".", "pvec"}]}], "]"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"lz", "=", RowBox[{RowBox[{"x", " ", "py"}], "-", RowBox[{"y", " ", "px"}]}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4g Orbital cross term gives gL = 1\"", ",", RowBox[{"zeroQ", "[", RowBox[{"orbitalCross", "+", RowBox[{"charge", " ", "bz", " ", "lz"}]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4h Symmetric-gauge A-squared term\"", ",", RowBox[{"zeroQ", "[", RowBox[{RowBox[{SuperscriptBox["charge", "2"], " ", RowBox[{"aSpatial", ".", "aSpatial"}]}], "-", FractionBox[RowBox[{SuperscriptBox["charge", "2"], " ", SuperscriptBox["bz", "2"], " ", RowBox[{"(", RowBox[{SuperscriptBox["x", "2"], "+", SuperscriptBox["y", "2"]}], ")"}]}], "4"]}], "]"}]}], "]"}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"pauliDimension", "=", RowBox[{RowBox[{"2", " ", FractionBox["3", "2"]}], "+", "2"}]}],
+  ";",
+  "\[IndentingNewLine]",
+  RowBox[{"check", "[", RowBox[{"\"4i Mass dimension of Pauli operator\"", ",", RowBox[{"pauliDimension", "\[Equal]", "5"}]}], "]"}],
+  ";"}]], "Input"],
+
+Cell["Implementation note", "Subsection"],
+
+Cell["The initial divergence check used Sum with a symbolic coordinate index; this could evaluate the differentiation variable too early in the compatibility evaluator. The corrected check uses Table and then Total so each derivative receives a definite coordinate.", "Text"],
+
+Cell["Meaning", "Subsection"],
+
+Cell["The same covariant derivative that makes the current gauge invariant generates the magnetic coupling when its components fail to commute. Intrinsic spin and orbital angular momentum therefore carry different magnetic coefficients, even for the same charge and mass.", "Text"],
+
+Cell["Boss battle", "Section"],
+
+Cell["Gauge invariance requires a photon amplitude to be insensitive to shifts of its polarization by its momentum, and the on-shell Dirac current satisfies that rule. Minimal coupling replaces partial derivatives by covariant derivatives; their commutator is proportional to the electromagnetic field. Squaring the Dirac operator then produces the magnetic term \:2212Q \:03a3\:20d7\:00b7B\:20d7/(2m) in the slow limit. Spin 1/2 enters through the Dirac rotation generators S\:20d7 = \:03a3\:20d7/2, whose projection eigenvalues are \:00b11/2. Rewriting the magnetic term in terms of S\:20d7 gives g = 2 at tree level.", "Text"],
+
+Cell["Scoreboard", "Section"],
+
+Cell[BoxData[RowBox[{RowBox[{"Grid", "[", RowBox[{RowBox[{"Prepend", "[", RowBox[{RowBox[{"Apply", "[", RowBox[{"List", ",", "scoreboard", ",", RowBox[{"{", "1", "}"}]}], "]"}], ",", RowBox[{"{", RowBox[{"\"Check\"", ",", "\"Pass?\""}], "}"}]}], "]"}], ",", RowBox[{"Frame", "\[Rule]", "All"}]}], "]"}]}]], "Input"]
+},
+WindowSize -> {1120, 850},
+StyleDefinitions -> "Default.nb"
+]
+(* End of Notebook Content *)
